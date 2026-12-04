@@ -28,6 +28,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Redirect user to pre-filled Google Form
     window.location.href = preFilledUrl;
+
+    // Si on revient en arriere, le bouton ne reste plus bloque sur "Sending..."
+    window.addEventListener("pageshow", () => {
+      submitButton.innerHTML = originalText;
+      submitButton.disabled = false;
+    }, { once: true });
   });
 });
 
