@@ -32,16 +32,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Placeholders du formulaire et libelles accessibles
-    document.querySelectorAll("[data-lang-placeholder]").forEach((el) => {
-      const val = translations[lang][el.getAttribute("data-lang-placeholder")];
-      if (val) el.placeholder = val;
-    });
-    document.querySelectorAll("[data-lang-aria]").forEach((el) => {
-      const val = translations[lang][el.getAttribute("data-lang-aria")];
-      if (val) el.setAttribute("aria-label", val);
-    });
-
     languageToggle.textContent = lang.toUpperCase();
     localStorage.setItem("preferredLanguage", lang);
     document.documentElement.lang = lang; // Accessibility

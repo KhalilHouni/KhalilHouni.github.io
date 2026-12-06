@@ -67,7 +67,7 @@ html { scroll-behavior: smooth; }
 
 .skills {
   opacity: 0;
-  transition: opacity 1s ease; /* Transition d'opacitÃ© sur 1 seconde */
+  transition: opacity 1s ease; /* Transition d'opacité sur 1 seconde */
 }
 
 .skills.fade-in {
@@ -76,7 +76,7 @@ html { scroll-behavior: smooth; }
 
 .projects {
   opacity: 0;
-  transition: opacity 1s ease; /* Transition d'opacitÃ© sur 1 seconde */
+  transition: opacity 1s ease; /* Transition d'opacité sur 1 seconde */
 }
 
 .projects.fade-in {
@@ -85,7 +85,7 @@ html { scroll-behavior: smooth; }
 
 .contact {
   opacity: 0;
-  transition: opacity 1s ease; /* Transition d'opacitÃ© sur 1 seconde */
+  transition: opacity 1s ease; /* Transition d'opacité sur 1 seconde */
   margin-top: 0; /* Supprimer la marge du haut */
 }
 
@@ -119,11 +119,11 @@ html { scroll-behavior: smooth; }
 .light-mode-link {
   color: #ffffff; /* Noir */
   display: inline-block;
-  padding-bottom: 0.4rem; /* RÃ©duit l'espace entre le texte et la barre */
+  padding-bottom: 0.4rem; /* Réduit l'espace entre le texte et la barre */
   margin-bottom: 0.225rem; /* Ajoute une marge en bas pour compenser */
-  font-size: 0.9rem; /* RÃ©duit lÃ©gÃ¨rement la taille du texte */
-  line-height: 1.4; /* RÃ©duit la hauteur de ligne */
-  letter-spacing: 0.1em; /* RÃ©duit l'espacement des lettres */
+  font-size: 0.9rem; /* Réduit légèrement la taille du texte */
+  line-height: 1.4; /* Réduit la hauteur de ligne */
+  letter-spacing: 0.1em; /* Réduit l'espacement des lettres */
   font-weight: 700;
   text-transform: uppercase;
   text-decoration: none;
@@ -911,7 +911,7 @@ footer {
   color: var(--text1);
 }
 
-/* Ajout du style pour le sÃ©parateur */
+/* Ajout du style pour le séparateur */
 .section-divider {
   width: 100%;
   max-width: var(--container);
@@ -967,7 +967,7 @@ footer {
   left: 0;
 }
 
-/* Animation des icÃ´nes sociales */
+/* Animation des icônes sociales */
 .header__social svg {
   transition: transform 0.3s ease;
 }
@@ -1403,85 +1403,11 @@ footer {
     direction: ltr;
 }
 
-/* Image + panneau de details.
-   Le panneau ne recouvre QUE l'image : les liens du projet restent
-   toujours visibles et cliquables (plus de carte qui se retourne). */
-.project-media {
-    position: relative;
-    direction: ltr;
-    height: 300px;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
 .project-image {
     width: 100%;
-    height: 100%;
+    height: 300px;
     object-fit: cover;
     border-radius: 10px;
-    display: block;
-    transition: transform 0.4s ease;
-}
-
-.project-details {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    padding: 1.5rem;
-    background: rgba(var(--accent-rgb), 0.92);
-    color: #fff;
-    line-height: 1.6;
-    font-size: 0.95rem;
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    pointer-events: none;
-    overflow-y: auto;
-}
-
-.project-details p {
-    color: #fff;
-    margin: 0;
-}
-
-.project-info-btn {
-    position: absolute;
-    top: 0.6rem;
-    right: 0.6rem;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    background: rgba(0, 0, 0, 0.55);
-    color: #fff;
-    font-weight: 700;
-    font-style: italic;
-    font-family: Georgia, serif;
-    cursor: pointer;
-    z-index: 2;
-    padding: 0;
-    line-height: 1;
-    text-transform: none;
-    letter-spacing: 0;
-}
-
-/* Survol a la souris (ordinateur) */
-@media (hover: hover) {
-    .project-card:hover .project-details {
-        opacity: 1;
-        transform: none;
-    }
-    .project-card:hover .project-image {
-        transform: scale(1.05);
-    }
-}
-
-/* Clic sur le bouton i (mobile, tablette, clavier) */
-.project-card.show-details .project-details {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
 }
 
 .project-content {
@@ -1540,9 +1466,6 @@ footer {
 @media (max-width: 768px) {
     .project-card, .carousel__container[data-index="2"] .project-card {
         grid-template-columns: 1fr;
-    }
-    .project-media {
-        height: 220px;
     }
     .project-card:nth-child(even) {
         direction: ltr;
@@ -1616,106 +1539,3 @@ footer {
 
 
 
-
-/* Statut de recherche (hero) */
-.hero__status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.4rem 0.9rem;
-    margin-bottom: 1rem;
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--text1);
-}
-
-.hero__status-dot {
-    width: 0.65rem;
-    height: 0.65rem;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #22c55e;
-    animation: status-pulse 2s infinite;
-}
-
-@keyframes status-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
-    70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-}
-
-/* Section Parcours */
-.parcours {
-    padding: 4rem 0 2rem;
-}
-
-.parcours__headline {
-    margin-bottom: 2.5rem;
-}
-
-.parcours__list {
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0 1.5rem;
-    border-left: 2px solid var(--bg-body2);
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
-
-.parcours__item {
-    position: relative;
-    padding: 1.25rem 1.5rem;
-    background: var(--bg-body2);
-    border-radius: 15px;
-}
-
-.parcours__item::before {
-    content: "";
-    position: absolute;
-    left: calc(-1.5rem - 9px);
-    top: 1.6rem;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--bg-body);
-    border: 2px solid var(--accent);
-}
-
-.parcours__item--current::before {
-    background: var(--accent);
-}
-
-.parcours__date {
-    display: inline-block;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 0.3rem;
-}
-
-.parcours__title {
-    font-size: 1.25rem;
-    color: var(--text1);
-    margin: 0 0 0.2rem;
-}
-
-.parcours__place {
-    font-weight: 700;
-    color: var(--text2);
-    margin: 0 0 0.5rem;
-    opacity: 0.8;
-}
-
-.parcours__text {
-    color: var(--text2);
-    line-height: 1.6;
-    margin: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero__status-dot { animation: none; }
-    .project-details, .project-image { transition: none; }
-}
