@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }, { passive: true });
 
-  // --- Retourner les cartes (bouton "Ce que j'ai appris" / "Retour") ---
+  // --- Flip des cartes ---
   function closeAllFlips() {
     document.querySelectorAll(".project-card.is-flipped").forEach((card) => {
       card.classList.remove("is-flipped");
