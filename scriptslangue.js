@@ -32,6 +32,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    // Placeholders du formulaire
+    document.querySelectorAll("[data-lang-placeholder]").forEach((el) => {
+      const val = translations[lang][el.getAttribute("data-lang-placeholder")];
+      if (val) el.placeholder = val;
+    });
+
     languageToggle.textContent = lang.toUpperCase();
     localStorage.setItem("preferredLanguage", lang);
     document.documentElement.lang = lang; // Accessibility

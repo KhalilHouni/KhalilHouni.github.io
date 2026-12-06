@@ -1792,8 +1792,62 @@ footer {
     transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
 }
 
-.project-card:hover .project-card__inner {
+/* La carte se retourne seulement quand on clique sur
+   "Ce que j'ai appris" (plus au survol), comme ca les liens
+   de la face avant restent toujours cliquables. */
+.project-card.is-flipped .project-card__inner {
     transform: rotateY(180deg);
+}
+
+/* La face cachee ne doit jamais bloquer les clics */
+.project-card__back {
+    pointer-events: none;
+}
+.project-card.is-flipped .project-card__back {
+    pointer-events: auto;
+}
+.project-card.is-flipped .project-card__front {
+    pointer-events: none;
+}
+
+.project-flip-btn {
+    align-self: flex-start;
+    margin-top: 0.25rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text1);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.project-flip-btn:hover,
+.project-flip-btn:focus-visible {
+    background: var(--accent);
+    color: #fff;
+}
+
+.project-flip-back {
+    padding: 0.45rem 1.1rem;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.project-flip-back:hover,
+.project-flip-back:focus-visible {
+    background: #fff;
+    color: var(--accent);
 }
 
 .project-card__front {
@@ -2515,4 +2569,107 @@ footer {
 
   /* Shorter images so 2-col cards don't become too tall at this width */
   .project-image { height: 185px; }
+}
+
+/* Statut de recherche (hero) */
+.hero__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.9rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text1);
+}
+
+.hero__status-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: status-pulse 2s infinite;
+}
+
+@keyframes status-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* Section Parcours */
+.parcours {
+    padding: 4rem 0 2rem;
+}
+
+.parcours__headline {
+    margin-bottom: 2.5rem;
+}
+
+.parcours__list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    border-left: 2px solid var(--bg-body2);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.parcours__item {
+    position: relative;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-body2);
+    border-radius: 15px;
+}
+
+.parcours__item::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem - 9px);
+    top: 1.6rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-body);
+    border: 2px solid var(--accent);
+}
+
+.parcours__item--current::before {
+    background: var(--accent);
+}
+
+.parcours__date {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+}
+
+.parcours__title {
+    font-size: 1.25rem;
+    color: var(--text1);
+    margin: 0 0 0.2rem;
+}
+
+.parcours__place {
+    font-weight: 700;
+    color: var(--text2);
+    margin: 0 0 0.5rem;
+    opacity: 0.8;
+}
+
+.parcours__text {
+    color: var(--text2);
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__status-dot { animation: none; }
+    .project-card__inner { transition: none; }
 }

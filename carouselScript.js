@@ -47,6 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
     incoming.style.display = "grid";
     incoming.classList.add("active", `carousel-slide-in-${direction}`);
 
+    closeAllFlips();
     currentIndex = index;
     updateUI();
 
@@ -72,6 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (tag === "INPUT" || tag === "TEXTAREA") return;
     if (e.key === "ArrowRight") goTo(currentIndex + 1);
     if (e.key === "ArrowLeft")  goTo(currentIndex - 1);
+    if (e.key === "Escape")     closeAllFlips();
   });
 
   // --- Touch swipe ---
@@ -90,6 +92,30 @@ document.addEventListener("DOMContentLoaded", function () {
       dx < 0 ? goTo(currentIndex + 1) : goTo(currentIndex - 1);
     }
   }, { passive: true });
+
+  // --- Retourner les cartes (bouton "Ce que j'ai appris" / "Retour") ---
+  function closeAllFlips() {
+    document.querySelectorAll(".project-card.is-flipped").forEach((card) => {
+      card.classList.remove("is-flipped");
+    });
+  }
+
+  document.querySelectorAll(".project-flip-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      closeAllFlips();
+      const card = btn.closest(".project-card");
+      card.classList.add("is-flipped");
+      card.querySelector(".project-flip-back")?.focus({ preventScroll: true });
+    });
+  });
+
+  document.querySelectorAll(".project-flip-back").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".project-card");
+      card.classList.remove("is-flipped");
+      card.querySelector(".project-flip-btn")?.focus({ preventScroll: true });
+    });
+  });
 
   // --- Init ---
   containers.forEach((c, i) => { if (i !== 0) c.style.display = "none"; });
