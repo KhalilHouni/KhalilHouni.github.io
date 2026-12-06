@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
    */
   const loadTranslations = async () => {
     try {
-      const response = await fetch("translations.json?v=20261206", { cache: "no-cache" });
+      const response = await fetch("translations.json");
       if (!response.ok) throw new Error("Failed to load translations");
       translations = await response.json();
       updateLanguage(currentLanguage);
